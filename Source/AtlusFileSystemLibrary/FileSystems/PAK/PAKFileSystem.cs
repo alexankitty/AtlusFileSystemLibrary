@@ -56,7 +56,7 @@ namespace AtlusFileSystemLibrary.FileSystems.PAK
 
             // read some test data
             byte[] testData = new byte[256];
-            stream.Read( testData, 0, 256 );
+            stream.ReadAtLeast( testData, 256, false );
             stream.Position = 0;
 
             // check if first byte is zero, if so then no name can be stored thus making the file corrupt
@@ -95,7 +95,7 @@ namespace AtlusFileSystemLibrary.FileSystems.PAK
                 return false;
 
             byte[] testData = new byte[4 + entrySize];
-            stream.Read( testData, 0, 4 + entrySize );
+            stream.ReadAtLeast( testData, 4 + entrySize, false );
             stream.Position = 0;
 
             int numOfFiles = BitConverter.ToInt32( testData, 0 );

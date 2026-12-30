@@ -20,7 +20,7 @@ namespace AtlusFileSystemLibrary.Common.Utilities
             // Read bytes
             int byteCount = signature.Length / 2;
             var bytes = new byte[byteCount];
-            stream.Read( bytes, 0, bytes.Length );
+            stream.ReadAtLeast( bytes, bytes.Length, false );
             stream.Position = 0;
 
             // Match bytes

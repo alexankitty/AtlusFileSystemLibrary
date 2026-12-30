@@ -1,25 +1,15 @@
-﻿using System;
-
-namespace AtlusFileSystemLibrary.Common.IO
+﻿namespace AtlusFileSystemLibrary.Common.IO
 {
-    public static unsafe class Unsafe
+    public static class Unsafe
     {
         public static TDest ReinterpretCast<TSource, TDest>( TSource source )
         {
-            var sourceRef = __makeref(source);
-            var dest = default( TDest );
-            var destRef = __makeref(dest);
-            *( IntPtr* )&destRef = *( ( IntPtr* )&sourceRef );
-            return __refvalue(destRef, TDest);
+            return System.Runtime.CompilerServices.Unsafe.As<TSource, TDest>( ref source );
         }
 
         public static void ReinterpretCast<TSource, TDest>( TSource source, out TDest destination )
         {
-            var sourceRef = __makeref(source);
-            var dest = default( TDest );
-            var destRef = __makeref(dest);
-            *( IntPtr* )&destRef = *( ( IntPtr* )&sourceRef );
-            destination = __refvalue(destRef, TDest);
+            destination = System.Runtime.CompilerServices.Unsafe.As<TSource, TDest>( ref source );
         }
     }
 }
